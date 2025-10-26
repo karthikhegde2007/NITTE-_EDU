@@ -1,0 +1,3096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitte Edu - First Year Student Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Design System Variables */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            
+            /* App-specific colors */
+            --color-urgent: #ef4444;
+            --color-upcoming: #f59e0b;
+            --color-completed: #10b981;
+            --color-blue: #1e3a8a;
+            --color-cyan: #06b6d4;
+            --color-purple: #8b5cf6;
+        }
+
+        [data-theme="dark"] {
+            --color-background: var(--color-charcoal-700);
+            --color-surface: var(--color-charcoal-800);
+            --color-text: var(--color-gray-200);
+            --color-text-secondary: rgba(167, 169, 169, 0.7);
+            --color-primary: var(--color-teal-300);
+            --color-primary-hover: var(--color-teal-400);
+            --color-secondary: rgba(119, 124, 124, 0.15);
+            --color-secondary-hover: rgba(119, 124, 124, 0.25);
+            --color-border: rgba(119, 124, 124, 0.3);
+            --color-card-border: rgba(119, 124, 124, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-16) var(--space-24);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: var(--space-16);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .logo {
+            font-size: 32px;
+        }
+
+        .logo-text {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .header-title {
+            font-size: var(--font-size-lg);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-16);
+        }
+
+        .creator-text {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .theme-toggle {
+            background: var(--color-secondary);
+            border: none;
+            border-radius: var(--radius-full);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--color-secondary-hover);
+            transform: scale(1.1);
+        }
+
+        /* Navigation */
+        .navigation {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0 var(--space-24);
+            position: sticky;
+            top: 73px;
+            z-index: 99;
+            overflow-x: auto;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: var(--space-8);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-tab {
+            background: none;
+            border: none;
+            padding: var(--space-16) var(--space-20);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-32) var(--space-24);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Styles */
+        .section-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-24);
+            color: var(--color-text);
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-20);
+            margin-bottom: var(--space-32);
+        }
+
+        .task-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--color-card-border);
+            padding: var(--space-20);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .task-card.urgent {
+            border-color: var(--color-urgent);
+            border-left-width: 6px;
+        }
+
+        .task-card.upcoming {
+            border-color: var(--color-upcoming);
+            border-left-width: 6px;
+        }
+
+        .task-card.completed {
+            border-color: var(--color-completed);
+            border-left-width: 6px;
+            opacity: 0.7;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-12);
+        }
+
+        .task-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--space-4);
+        }
+
+        .task-subject {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .task-status {
+            padding: var(--space-4) var(--space-12);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+        }
+
+        .task-status.urgent {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--color-urgent);
+        }
+
+        .task-status.upcoming {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--color-upcoming);
+        }
+
+        .task-status.completed {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--color-completed);
+        }
+
+        .task-due {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+        }
+
+        .task-actions {
+            display: flex;
+            gap: var(--space-8);
+            align-items: center;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--color-completed);
+        }
+
+        .btn {
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            border: none;
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--color-urgent);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        /* Calendar */
+        .calendar {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-32);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-20);
+        }
+
+        .calendar-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: var(--space-8);
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: var(--color-secondary);
+        }
+
+        .calendar-day.today {
+            background: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .calendar-day.has-task::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-urgent);
+        }
+
+        .calendar-weekday {
+            font-weight: 600;
+            text-align: center;
+            padding: var(--space-8);
+            color: var(--color-text-secondary);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-20);
+            margin-top: var(--space-32);
+        }
+
+        .action-card {
+            background: linear-gradient(135deg, var(--color-cyan), var(--color-blue));
+            color: white;
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-12);
+        }
+
+        .action-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        /* Subjects Page */
+        .subjects-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--space-24);
+        }
+
+        .subjects-sidebar {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-16);
+            height: fit-content;
+            border: 1px solid var(--color-card-border);
+            position: sticky;
+            top: 170px;
+        }
+
+        .subject-btn {
+            width: 100%;
+            padding: var(--space-12) var(--space-16);
+            border: none;
+            background: transparent;
+            text-align: left;
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+            cursor: pointer;
+            border-radius: var(--radius-base);
+            transition: all 0.3s ease;
+            margin-bottom: var(--space-8);
+        }
+
+        .subject-btn:hover {
+            background: var(--color-secondary);
+        }
+
+        .subject-btn.active {
+            background: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .subject-content {
+            display: none;
+        }
+
+        .subject-content.active {
+            display: block;
+        }
+
+        .upload-section {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: var(--space-16);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--color-primary);
+            background: var(--color-secondary);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-12);
+        }
+
+        .upload-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+            margin-top: var(--space-16);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .form-label {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .form-input {
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            background: var(--color-background);
+            color: var(--color-text);
+        }
+
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--space-20);
+        }
+
+        .pdf-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            border: 1px solid var(--color-card-border);
+            transition: all 0.3s ease;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pdf-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-12);
+        }
+
+        .pdf-name {
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+            word-break: break-word;
+        }
+
+        .pdf-meta {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+        }
+
+        .pdf-actions {
+            display: flex;
+            gap: var(--space-8);
+            flex-wrap: wrap;
+        }
+
+        .video-section {
+            margin-top: var(--space-32);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-20);
+        }
+
+        .video-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-card-border);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-embed {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+        }
+
+        .video-info {
+            padding: var(--space-16);
+        }
+
+        .video-title {
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+
+        .video-concept {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        /* Quiz Page */
+        .quiz-setup {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .quiz-container {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-24);
+            padding-bottom: var(--space-16);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .timer {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .timer.warning {
+            color: var(--color-urgent);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-24);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: var(--color-background);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+        }
+
+        .question-number {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
+
+        .question-text {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-20);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+        }
+
+        .option {
+            padding: var(--space-16);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .option:hover {
+            border-color: var(--color-primary);
+            background: var(--color-secondary);
+        }
+
+        .option.selected {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .option.correct {
+            border-color: var(--color-completed);
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--color-completed);
+        }
+
+        .option.incorrect {
+            border-color: var(--color-urgent);
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--color-urgent);
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--space-16);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: var(--space-8);
+            margin-bottom: var(--space-24);
+        }
+
+        .question-num-btn {
+            aspect-ratio: 1;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background: var(--color-surface);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: all 0.3s ease;
+        }
+
+        .question-num-btn:hover {
+            background: var(--color-secondary);
+        }
+
+        .question-num-btn.answered {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .question-num-btn.current {
+            background: var(--color-completed);
+            color: white;
+            border-color: var(--color-completed);
+        }
+
+        .quiz-results {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: var(--space-32) 0;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Leaderboard */
+        .leaderboard-table {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 120px;
+            gap: var(--space-16);
+            padding: var(--space-16) var(--space-24);
+            border-bottom: 1px solid var(--color-border);
+            align-items: center;
+        }
+
+        .leaderboard-row.header {
+            background: var(--color-secondary);
+            font-weight: 600;
+        }
+
+        .leaderboard-row.you {
+            background: rgba(33, 128, 141, 0.1);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .rank {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+        }
+
+        .rank.medal {
+            font-size: var(--font-size-3xl);
+        }
+
+        .progress-bar-small {
+            width: 100%;
+            height: 6px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        /* Chat */
+        .chat-button {
+            position: fixed;
+            bottom: var(--space-24);
+            right: var(--space-24);
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-full);
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--color-urgent);
+            color: white;
+            border-radius: var(--radius-full);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: var(--space-24);
+            right: var(--space-24);
+            width: 400px;
+            height: 600px;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: var(--space-16) var(--space-20);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-20);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-16);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: var(--space-12) var(--space-16);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .typing-indicator {
+            align-self: flex-start;
+            padding: var(--space-12) var(--space-16);
+            background: var(--color-secondary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-text-secondary);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+
+        .chat-input-container {
+            padding: var(--space-16) var(--space-20);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            gap: var(--space-12);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            background: var(--color-background);
+            color: var(--color-text);
+        }
+
+        .quick-replies {
+            display: flex;
+            gap: var(--space-8);
+            flex-wrap: wrap;
+            padding: 0 var(--space-20) var(--space-16);
+        }
+
+        .quick-reply {
+            padding: var(--space-8) var(--space-12);
+            background: var(--color-secondary);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-reply:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-24);
+        }
+
+        .modal-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 100px;
+            right: var(--space-24);
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-purple), var(--color-cyan));
+            color: white;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-32) var(--space-24);
+            margin-top: var(--space-32);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-24);
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                justify-content: center;
+            }
+
+            .header-title {
+                display: none;
+            }
+
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .subjects-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .subjects-sidebar {
+                position: static;
+            }
+
+            .subject-btn {
+                display: inline-block;
+                width: auto;
+            }
+
+            .calendar-grid {
+                gap: var(--space-4);
+            }
+
+            .chat-window {
+                width: calc(100% - 32px);
+                height: calc(100vh - 100px);
+                bottom: 16px;
+                right: 16px;
+            }
+
+            .leaderboard-row {
+                grid-template-columns: 60px 1fr 80px;
+                font-size: var(--font-size-sm);
+            }
+
+            .leaderboard-row > div:nth-child(4),
+            .leaderboard-row > div:nth-child(5) {
+                display: none;
+            }
+
+            .question-nav {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-16);
+        }
+
+        .timetable-section {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-top: var(--space-32);
+            border: 1px solid var(--color-card-border);
+        }
+
+        .timetable-header {
+            margin-bottom: var(--space-24);
+        }
+
+        .timetable-subtitle {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            margin-top: var(--space-8);
+        }
+
+        .today-classes {
+            background: linear-gradient(135deg, rgba(33, 128, 141, 0.1), rgba(50, 184, 198, 0.1));
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-32);
+            border: 2px solid var(--color-primary);
+        }
+
+        .today-classes h3 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-16);
+        }
+
+        .current-time {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-24);
+        }
+
+        .class-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            padding: var(--space-20);
+            margin-bottom: var(--space-16);
+            border-left: 4px solid var(--color-border);
+        }
+
+        .class-card.current {
+            border-left-color: var(--color-completed);
+            background: rgba(16, 185, 129, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        .class-card.next {
+            border-left-color: var(--color-cyan);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .class-card.completed {
+            border-left-color: var(--color-border);
+            opacity: 0.6;
+        }
+
+        .class-badge {
+            display: inline-block;
+            padding: var(--space-4) var(--space-12);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+        }
+
+        .class-badge.current {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--color-completed);
+        }
+
+        .class-badge.next {
+            background: rgba(6, 182, 212, 0.2);
+            color: var(--color-cyan);
+        }
+
+        .class-badge.completed {
+            background: var(--color-secondary);
+            color: var(--color-text-secondary);
+        }
+
+        .class-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+        }
+
+        .class-info {
+            display: flex;
+            gap: var(--space-16);
+            flex-wrap: wrap;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .weekly-timetable {
+            margin-top: var(--space-32);
+        }
+
+        .timetable-grid {
+            overflow-x: auto;
+            margin-top: var(--space-20);
+        }
+
+        .timetable-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .timetable-table th,
+        .timetable-table td {
+            padding: var(--space-12);
+            text-align: center;
+            border: 1px solid var(--color-border);
+            font-size: var(--font-size-sm);
+        }
+
+        .timetable-table th {
+            background: var(--color-secondary);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .timetable-table td {
+            background: var(--color-surface);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timetable-table td:hover {
+            background: var(--color-secondary);
+            transform: scale(1.05);
+        }
+
+        .period-cell {
+            border-radius: var(--radius-sm);
+            padding: var(--space-8);
+        }
+
+        .period-theory {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--color-text);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .period-lab {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--color-text);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .period-blended {
+            background: rgba(147, 51, 234, 0.15);
+            color: var(--color-text);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        .period-self {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--color-text);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .period-lunch {
+            background: var(--color-secondary);
+            color: var(--color-text-secondary);
+        }
+
+        .period-special {
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--color-text);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .period-free {
+            background: var(--color-background);
+            color: var(--color-text-secondary);
+        }
+
+        .period-holiday {
+            background: var(--color-secondary);
+            color: var(--color-text-secondary);
+            font-style: italic;
+        }
+
+        .course-details {
+            margin-top: var(--space-32);
+            background: var(--color-background);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+        }
+
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+        }
+
+        .course-item {
+            padding: var(--space-12);
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-sm);
+            border-left: 3px solid var(--color-primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+
+        select.form-input {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🎓</div>
+                <div>
+                    <div class="logo-text">Nitte Edu</div>
+                </div>
+            </div>
+            <div class="header-title">First Year Student Portal</div>
+            <div class="header-right">
+                <div class="creator-text">Created by <strong>Karthik Hegde</strong></div>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">📊 Dashboard</button>
+            <button class="nav-tab" data-tab="subjects">📚 Subjects</button>
+            <button class="nav-tab" data-tab="quizzes">🎯 Quizzes</button>
+            <button class="nav-tab" data-tab="leaderboard">🏆 Leaderboard</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <section class="page-section active" id="dashboard">
+            <h1 class="section-title">📋 Today's Overview</h1>
+            
+            <div class="tasks-grid" id="tasksGrid"></div>
+
+            <div class="calendar">
+                <div class="calendar-header">
+                    <h2 class="calendar-title">📅 October 2025</h2>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-weekday">Sun</div>
+                    <div class="calendar-weekday">Mon</div>
+                    <div class="calendar-weekday">Tue</div>
+                    <div class="calendar-weekday">Wed</div>
+                    <div class="calendar-weekday">Thu</div>
+                    <div class="calendar-weekday">Fri</div>
+                    <div class="calendar-weekday">Sat</div>
+                </div>
+                <div class="calendar-grid" id="calendarDays"></div>
+            </div>
+
+            <div id="timetableSection"></div>
+
+            <div class="quick-actions">
+                <div class="action-card" onclick="switchTab('subjects')">
+                    <div class="action-icon">📄</div>
+                    <div class="action-title">Upload PDF</div>
+                </div>
+                <div class="action-card" onclick="switchTab('quizzes')">
+                    <div class="action-icon">🎯</div>
+                    <div class="action-title">Take Quiz</div>
+                </div>
+                <div class="action-card" onclick="toggleChat()">
+                    <div class="action-icon">🤖</div>
+                    <div class="action-title">Ask AI Assistant</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjects Page -->
+        <section class="page-section" id="subjects">
+            <h1 class="section-title">📚 Subjects &amp; Study Materials</h1>
+            
+            <div class="subjects-layout">
+                <div class="subjects-sidebar">
+                    <button class="subject-btn active" data-subject="Mathematics">Mathematics</button>
+                    <button class="subject-btn" data-subject="Physics">Physics</button>
+                    <button class="subject-btn" data-subject="PSP">PSP</button>
+                    <button class="subject-btn" data-subject="BE">BE</button>
+                    <button class="subject-btn" data-subject="UHV">UHV</button>
+                    <button class="subject-btn" data-subject="SCR">SCR</button>
+                    <button class="subject-btn" data-subject="COI">COI</button>
+                    <button class="subject-btn" data-subject="CE">CE</button>
+                </div>
+
+                <div id="subjectContentContainer"></div>
+            </div>
+        </section>
+
+        <!-- Quizzes Page -->
+        <section class="page-section" id="quizzes">
+            <h1 class="section-title">🎯 Practice Quizzes</h1>
+            
+            <div id="quizSetup" class="quiz-setup">
+                <h2 style="margin-bottom: var(--space-24);">Generate New Quiz</h2>
+                <div class="form-group">
+                    <label class="form-label">Select Subject</label>
+                    <select id="quizSubject" class="form-input">
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="PSP">PSP</option>
+                        <option value="BE">BE</option>
+                        <option value="UHV">UHV</option>
+                        <option value="SCR">SCR</option>
+                        <option value="COI">COI</option>
+                        <option value="CE">CE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Number of Questions</label>
+                    <select id="quizQuestionCount" class="form-input">
+                        <option value="10">10 Questions</option>
+                        <option value="20">20 Questions</option>
+                        <option value="40" selected>40 Questions</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Timer (minutes)</label>
+                    <select id="quizTimer" class="form-input">
+                        <option value="15">15 Minutes</option>
+                        <option value="30" selected>30 Minutes</option>
+                        <option value="60">60 Minutes</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="generateQuiz()" style="width: 100%; margin-top: var(--space-16); padding: var(--space-16);">🚀 Generate Quiz</button>
+
+                <div style="margin-top: var(--space-32);">
+                    <h3 style="margin-bottom: var(--space-16);">Previous Attempts</h3>
+                    <div id="previousAttempts"></div>
+                </div>
+            </div>
+
+            <div id="quizContainer" style="display: none;"></div>
+            <div id="quizResults" style="display: none;"></div>
+        </section>
+
+        <!-- Leaderboard Page -->
+        <section class="page-section" id="leaderboard">
+            <h1 class="section-title">🏆 Weekly Top Performers</h1>
+            
+            <div class="leaderboard-table" id="leaderboardTable"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">❤️ Created by <strong>Karthik Hegde</strong> | © 2025 Nitte Edu Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="mailto:support@nitteedu.com" class="footer-link">📧 Support</a>
+                <a href="#" class="footer-link" onclick="showModal('helpModal'); return false;">❓ Help Center</a>
+                <a href="#" class="footer-link" onclick="showModal('reportModal'); return false;">🚨 Report Issue</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAB -->
+    <button class="fab" onclick="showModal('addTaskModal')" title="Add Task">+</button>
+
+    <!-- Chat Button -->
+    <button class="chat-button" onclick="toggleChat()">
+        🤖
+        <span class="chat-badge">1</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-title">🤖 AI Study Assistant</div>
+            <button class="chat-close" onclick="toggleChat()">×</button>
+        </div>
+        <div class="quick-replies">
+            <button class="quick-reply" onclick="sendQuickReply('Explain this concept')">💡 Explain concept</button>
+            <button class="quick-reply" onclick="sendQuickReply('Help with homework')">📝 Homework help</button>
+            <button class="quick-reply" onclick="sendQuickReply('Study tips')">📚 Study tips</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai">Hi! I'm your AI study assistant. I can help with homework, explain concepts from your PDFs, and provide study tips. How can I help you today?</div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="addTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Task</h2>
+                <button class="modal-close" onclick="closeModal('addTaskModal')">×</button>
+            </div>
+            <form onsubmit="addTask(event)">
+                <div class="form-group">
+                    <label class="form-label">Type</label>
+                    <select id="taskType" class="form-input" required>
+                        <option value="Homework">Homework</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Notice">Notice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <select id="taskSubject" class="form-input" required>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="PSP">PSP</option>
+                        <option value="BE">BE</option>
+                        <option value="UHV">UHV</option>
+                        <option value="SCR">SCR</option>
+                        <option value="COI">COI</option>
+                        <option value="CE">CE</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="taskTitle" class="form-input" required placeholder="e.g., Chapter 5 Assignment">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Due Date</label>
+                    <input type="date" id="taskDueDate" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: var(--space-8); cursor: pointer;">
+                        <input type="checkbox" id="adminApproval" class="checkbox">
+                        <span class="form-label" style="margin-bottom: 0;">Requires Admin Approval</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: var(--space-12);">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Video Modal -->
+    <div class="modal" id="addVideoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Video Lecture</h2>
+                <button class="modal-close" onclick="closeModal('addVideoModal')">×</button>
+            </div>
+            <form onsubmit="addVideo(event)">
+                <input type="hidden" id="videoSubject">
+                <div class="form-group">
+                    <label class="form-label">Video Title</label>
+                    <input type="text" id="videoTitle" class="form-input" required placeholder="e.g., Introduction to Calculus">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">YouTube Video ID</label>
+                    <input type="text" id="videoId" class="form-input" required placeholder="e.g., WUvTyaaNkzM">
+                    <small style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">Find this in the YouTube URL: youtube.com/watch?v=<strong>VIDEO_ID</strong></small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Concept/Topic</label>
+                    <input type="text" id="videoConcept" class="form-input" required placeholder="e.g., Limits and Derivatives">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: var(--space-12);">Add Video</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PDF Viewer Modal -->
+    <div class="modal" id="pdfModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="pdfModalTitle">PDF Viewer</h2>
+                <button class="modal-close" onclick="closeModal('pdfModal')">×</button>
+            </div>
+            <div id="pdfViewer" style="min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--color-background); border-radius: var(--radius-base); padding: var(--space-32);">
+                <div style="font-size: 64px; margin-bottom: var(--space-16);">📄</div>
+                <p style="color: var(--color-text-secondary); text-align: center;">PDF viewer simulation. In a production environment, this would display the actual PDF content.</p>
+                <button class="btn btn-primary" style="margin-top: var(--space-16);" onclick="downloadCurrentPDF()">📥 Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Data Structures
+        let currentTheme = 'light';
+        let currentTab = 'dashboard';
+        let currentSubject = 'Mathematics';
+        let currentPDF = null;
+        
+        let tasks = [];
+
+        // Timetable Data
+        const timetableData = {
+            section: "H (ISE)",
+            room: "LC22",
+            advisors: "SGV, VD",
+            timeSlots: [
+                { start: "09:00", end: "09:55", startMin: 540, endMin: 595 },
+                { start: "09:55", end: "10:50", startMin: 595, endMin: 650 },
+                { start: "11:10", end: "12:05", startMin: 670, endMin: 725 },
+                { start: "12:05", end: "13:00", startMin: 725, endMin: 780 },
+                { start: "13:00", end: "13:55", startMin: 780, endMin: 835 },
+                { start: "13:55", end: "14:50", startMin: 835, endMin: 890 },
+                { start: "14:50", end: "15:40", startMin: 890, endMin: 940 },
+                { start: "15:40", end: "16:30", startMin: 940, endMin: 990 }
+            ],
+            schedule: {
+                Monday: [
+                    { subject: "CE", name: "Civil Engineering", type: "theory", faculty: "Dr Vinayadhita" },
+                    { subject: "PSP", name: "Problem Solving & Programming", type: "theory", faculty: "Dr Vasudha" },
+                    { subject: "MAT", name: "Mathematics", type: "theory", faculty: "Mrs Ambika N" },
+                    { subject: "MAT (BL)", name: "Mathematics - Blended Learning", type: "blended", faculty: "Mrs Ambika N" },
+                    { type: "lunch" },
+                    { subject: "MATLAB", name: "Mathematics with MATLAB", type: "theory", faculty: "Mrs Ambika N" },
+                    { type: "free" },
+                    { subject: "SL", name: "Self Learning", type: "self" }
+                ],
+                Tuesday: [
+                    { subject: "BE", name: "Basic Electronics", type: "theory", faculty: "Dr Pranali Narayan" },
+                    { subject: "PHY", name: "Physics", type: "theory", faculty: "Dr Sanjitha Suvarna" },
+                    { subject: "MAT", name: "Mathematics", type: "theory", faculty: "Mrs Ambika N" },
+                    { subject: "PSP", name: "Problem Solving & Programming", type: "theory", faculty: "Dr Vasudha" },
+                    { type: "lunch" },
+                    { subject: "COMMUNITY ENGAGEMENT", name: "Community Engagement", type: "special" },
+                    { type: "free" },
+                    { type: "free" }
+                ],
+                Wednesday: [
+                    { subject: "UHV", name: "Universal Human Values", type: "theory", faculty: "Ms Preethashalini" },
+                    { subject: "MAT", name: "Mathematics", type: "theory", faculty: "Mrs Ambika N" },
+                    { type: "free" },
+                    { subject: "PSP LAB", name: "PSP Laboratory", type: "lab", faculty: "Dr Vasudha" },
+                    { type: "lunch" },
+                    { subject: "CE LAB", name: "Civil Engineering Lab", type: "lab", faculty: "Dr Vinayadhita" },
+                    { subject: "SL", name: "Self Learning", type: "self" },
+                    { subject: "SL", name: "Self Learning", type: "self" }
+                ],
+                Thursday: [
+                    { subject: "PHY", name: "Physics", type: "theory", faculty: "Dr Sanjitha Suvarna" },
+                    { subject: "CE", name: "Civil Engineering", type: "theory", faculty: "Dr Vinayadhita" },
+                    { type: "free" },
+                    { subject: "PHY LAB", name: "Physics Laboratory", type: "lab", faculty: "Dr Sanjitha Suvarna" },
+                    { type: "lunch" },
+                    { subject: "COI", name: "Communicative English", type: "theory", faculty: "Dr Vinayadhita" },
+                    { subject: "BE", name: "Basic Electronics", type: "theory", faculty: "Dr Pranali Narayan" },
+                    { subject: "BE (BL)", name: "Basic Electronics - Blended Learning", type: "blended", faculty: "Dr Pranali Narayan" }
+                ],
+                Friday: [
+                    { subject: "PSP", name: "Problem Solving & Programming", type: "theory", faculty: "Dr Vasudha" },
+                    { subject: "BE", name: "Basic Electronics", type: "theory", faculty: "Dr Pranali Narayan" },
+                    { subject: "UHV", name: "Universal Human Values", type: "theory", faculty: "Ms Preethashalini" },
+                    { subject: "MAT", name: "Mathematics", type: "theory", faculty: "Mrs Ambika N" },
+                    { type: "lunch" },
+                    { subject: "PHY", name: "Physics", type: "theory", faculty: "Dr Sanjitha Suvarna" },
+                    { subject: "PHY (BL)", name: "Physics - Blended Learning", type: "blended", faculty: "Dr Sanjitha Suvarna" },
+                    { subject: "SL", name: "Self Learning", type: "self" }
+                ],
+                Saturday: [
+                    { type: "free" },
+                    { type: "free" },
+                    { type: "free" },
+                    { subject: "SCR", name: "Science for Community Responsibility", type: "theory" },
+                    { type: "lunch" },
+                    { type: "free" },
+                    { type: "free" },
+                    { type: "free" }
+                ],
+                Sunday: [
+                    { type: "holiday" },
+                    { type: "holiday" },
+                    { type: "holiday" },
+                    { type: "holiday" },
+                    { type: "holiday" },
+                    { type: "holiday" },
+                    { type: "holiday" },
+                    { type: "holiday" }
+                ]
+            }
+        };
+
+        let pdfs = {
+            Mathematics: [],
+            Physics: [],
+            PSP: [],
+            BE: [],
+            UHV: [],
+            SCR: [],
+            COI: [],
+            CE: []
+        };
+
+        let videos = {
+            Mathematics: [],
+            Physics: [],
+            PSP: [],
+            BE: [],
+            UHV: [],
+            SCR: [],
+            COI: [],
+            CE: []
+        };
+
+        let quizBank = {
+            Mathematics: [
+                { question: 'What is the derivative of x²?', options: ['2x', 'x', '2x²', 'x²/2'], correct: 0 },
+                { question: 'What is the integral of 2x?', options: ['x²', 'x² + C', '2x²', 'x'], correct: 1 },
+                { question: 'What is the limit of (x²-1)/(x-1) as x approaches 1?', options: ['0', '1', '2', 'undefined'], correct: 2 },
+                { question: 'What is the slope of a horizontal line?', options: ['0', '1', 'undefined', '-1'], correct: 0 },
+                { question: 'What is sin²θ + cos²θ equal to?', options: ['0', '1', '2', 'π'], correct: 1 },
+                { question: 'What is the derivative of sin(x)?', options: ['cos(x)', '-cos(x)', 'sin(x)', '-sin(x)'], correct: 0 },
+                { question: 'What is ∫(1/x)dx?', options: ['ln|x| + C', 'x + C', '1/x² + C', 'e^x + C'], correct: 0 },
+                { question: 'What is the value of e^0?', options: ['0', '1', 'e', 'undefined'], correct: 1 },
+                { question: 'What is the determinant of [[1,0],[0,1]]?', options: ['0', '1', '2', '-1'], correct: 1 },
+                { question: 'What is the derivative of ln(x)?', options: ['1/x', 'x', 'ln(x)', 'e^x'], correct: 0 }
+            ],
+            Physics: [
+                { question: "What is Newton's Second Law?", options: ['F = ma', 'E = mc²', 'F = G(m₁m₂/r²)', 'P = mv'], correct: 0 },
+                { question: 'What is the SI unit of force?', options: ['Joule', 'Newton', 'Watt', 'Pascal'], correct: 1 },
+                { question: 'What is the acceleration due to gravity on Earth?', options: ['9.8 m/s²', '10 m/s²', '8.9 m/s²', '11 m/s²'], correct: 0 },
+                { question: 'What is the formula for kinetic energy?', options: ['mgh', '½mv²', 'mv', 'Fd'], correct: 1 },
+                { question: 'What is the first law of thermodynamics?', options: ['Energy cannot be created or destroyed', 'Entropy always increases', 'F = ma', 'V = IR'], correct: 0 },
+                { question: 'What is the speed of light in vacuum?', options: ['3 × 10⁸ m/s', '3 × 10⁶ m/s', '3 × 10¹⁰ m/s', '3 × 10⁷ m/s'], correct: 0 },
+                { question: 'What is the SI unit of power?', options: ['Joule', 'Watt', 'Newton', 'Pascal'], correct: 1 },
+                { question: 'What is the formula for momentum?', options: ['F = ma', 'P = mv', 'E = mc²', 'KE = ½mv²'], correct: 1 },
+                { question: 'What is the principle of conservation of energy?', options: ['Energy cannot be created or destroyed', 'Force equals mass times acceleration', 'Every action has an equal and opposite reaction', 'Pressure times volume is constant'], correct: 0 },
+                { question: 'What is the SI unit of electric current?', options: ['Volt', 'Ampere', 'Ohm', 'Coulomb'], correct: 1 }
+            ],
+            PSP: [
+                { question: 'What is the size of int in C (typically)?', options: ['2 bytes', '4 bytes', '8 bytes', '1 byte'], correct: 1 },
+                { question: 'Which symbol is used for single-line comments in C?', options: ['//', '/*', '#', '<!--'], correct: 0 },
+                { question: 'What is the output of printf("%d", 5/2)?', options: ['2.5', '2', '3', 'Error'], correct: 1 },
+                { question: 'Which header file is needed for printf()?', options: ['stdio.h', 'stdlib.h', 'string.h', 'math.h'], correct: 0 },
+                { question: "What does '&' operator do in scanf()?", options: ['Logical AND', 'Address of', 'Bitwise AND', 'Reference'], correct: 1 },
+                { question: 'What is the range of char data type?', options: ['-128 to 127', '0 to 255', '-32768 to 32767', '0 to 65535'], correct: 0 },
+                { question: 'Which loop is guaranteed to execute at least once?', options: ['for', 'while', 'do-while', 'none'], correct: 2 },
+                { question: 'What is the purpose of break statement?', options: ['Exit loop', 'Skip iteration', 'Return value', 'Pause execution'], correct: 0 },
+                { question: 'What is the correct syntax for main function?', options: ['int main()', 'void main()', 'main()', 'function main()'], correct: 0 },
+                { question: 'What does ++ operator do?', options: ['Increment by 1', 'Decrement by 1', 'Multiply by 2', 'Divide by 2'], correct: 0 }
+            ],
+            BE: [
+                { question: "What is Ohm's Law?", options: ['V = IR', 'P = IV', 'Q = CV', 'E = VQ'], correct: 0 },
+                { question: 'What is the unit of resistance?', options: ['Volt', 'Ampere', 'Ohm', 'Watt'], correct: 2 },
+                { question: 'What is a diode?', options: ['Semiconductor device', 'Resistor', 'Capacitor', 'Inductor'], correct: 0 },
+                { question: 'What does LED stand for?', options: ['Light Emitting Diode', 'Low Energy Device', 'Linear Electronic Display', 'Laser Emission Diode'], correct: 0 },
+                { question: 'What is the purpose of a capacitor?', options: ['Store electric charge', 'Resist current flow', 'Amplify signals', 'Convert AC to DC'], correct: 0 },
+                { question: 'What is the unit of capacitance?', options: ['Farad', 'Henry', 'Ohm', 'Coulomb'], correct: 0 },
+                { question: 'What is the forward voltage drop of a silicon diode?', options: ['0.3V', '0.7V', '1.2V', '2.0V'], correct: 1 },
+                { question: 'What is the function of a transistor?', options: ['Amplify signals', 'Store charge', 'Resist current', 'Generate voltage'], correct: 0 },
+                { question: 'What is AC current?', options: ['Alternating Current', 'Automatic Current', 'Active Current', 'Ambient Current'], correct: 0 },
+                { question: 'What is the unit of inductance?', options: ['Ohm', 'Farad', 'Henry', 'Weber'], correct: 2 }
+            ],
+            UHV: [
+                { question: 'What is the foundation of human values?', options: ['Relationships', 'Money', 'Power', 'Status'], correct: 0 },
+                { question: 'What is the goal of value education?', options: ['Holistic development', 'Career success', 'Wealth accumulation', 'Social status'], correct: 0 },
+                { question: 'What is empathy?', options: ['Understanding others feelings', 'Self-centeredness', 'Material possession', 'Social dominance'], correct: 0 },
+                { question: 'What is the key to happiness?', options: ['Material wealth', 'Inner harmony', 'Power', 'Fame'], correct: 1 },
+                { question: 'What is self-awareness?', options: ['Understanding oneself', 'Judging others', 'Accumulating wealth', 'Seeking power'], correct: 0 },
+                { question: 'What is compassion?', options: ['Sympathy and concern for others', 'Self-interest', 'Competition', 'Indifference'], correct: 0 },
+                { question: 'What is integrity?', options: ['Honesty and moral principles', 'Deception', 'Selfishness', 'Manipulation'], correct: 0 },
+                { question: 'What is respect?', options: ['Valuing others', 'Dominating others', 'Ignoring others', 'Using others'], correct: 0 },
+                { question: 'What is the purpose of human life?', options: ['Self-realization and happiness', 'Material success only', 'Power acquisition', 'Social recognition'], correct: 0 },
+                { question: 'What is trust?', options: ['Confidence in relationships', 'Suspicion', 'Doubt', 'Fear'], correct: 0 }
+            ],
+            SCR: [
+                { question: 'What is the scientific method?', options: ['Observation, Hypothesis, Experiment, Conclusion', 'Guess and check', 'Trial and error', 'Random testing'], correct: 0 },
+                { question: 'What is a hypothesis?', options: ['Testable prediction', 'Proven fact', 'Random guess', 'Final conclusion'], correct: 0 },
+                { question: 'What is peer review?', options: ['Evaluation by experts', 'Self-assessment', 'Public opinion', 'Random checking'], correct: 0 },
+                { question: 'What is reproducibility in science?', options: ['Results can be replicated', 'Unique findings', 'One-time success', 'Unrepeatable'], correct: 0 },
+                { question: 'What is a control group?', options: ['Group without treatment', 'Treated group', 'Random selection', 'Final outcome'], correct: 0 },
+                { question: 'What is data analysis?', options: ['Interpreting collected information', 'Collecting data', 'Ignoring results', 'Guessing outcomes'], correct: 0 },
+                { question: 'What is objectivity in research?', options: ['Unbiased observation', 'Personal opinion', 'Subjective view', 'Emotional response'], correct: 0 },
+                { question: 'What is a variable?', options: ['Factor that can change', 'Constant value', 'Fixed parameter', 'Unchanging element'], correct: 0 },
+                { question: 'What is the purpose of research?', options: ['Discover new knowledge', 'Confirm beliefs', 'Support opinions', 'Prove bias'], correct: 0 },
+                { question: 'What is critical thinking?', options: ['Objective analysis and evaluation', 'Accepting everything', 'Blind belief', 'Random thoughts'], correct: 0 }
+            ],
+            COI: [
+                { question: 'What is a noun?', options: ['Person, place, or thing', 'Action word', 'Describing word', 'Connecting word'], correct: 0 },
+                { question: 'What is a verb?', options: ['Action word', 'Describing word', 'Person or thing', 'Joining word'], correct: 0 },
+                { question: 'What is an adjective?', options: ['Describing word', 'Action word', 'Person or thing', 'Connecting word'], correct: 0 },
+                { question: 'What is effective communication?', options: ['Clear message exchange', 'Talking loudly', 'Using complex words', 'Speaking fast'], correct: 0 },
+                { question: 'What is active listening?', options: ['Fully concentrating on speaker', 'Waiting to speak', 'Interrupting', 'Ignoring speaker'], correct: 0 },
+                { question: 'What is body language?', options: ['Non-verbal communication', 'Written text', 'Spoken words', 'Sign language'], correct: 0 },
+                { question: 'What is a pronoun?', options: ['Replaces a noun', 'Action word', 'Describing word', 'Joining word'], correct: 0 },
+                { question: 'What is grammar?', options: ['Rules of language structure', 'Vocabulary list', 'Writing style', 'Speaking accent'], correct: 0 },
+                { question: 'What is a sentence?', options: ['Complete thought with subject and predicate', 'Random words', 'Single word', 'Question mark'], correct: 0 },
+                { question: 'What is punctuation?', options: ['Marks that clarify meaning', 'Spelling rules', 'Grammar rules', 'Vocabulary'], correct: 0 }
+            ],
+            CE: [
+                { question: 'What is the strongest shape in civil engineering?', options: ['Circle', 'Square', 'Triangle', 'Pentagon'], correct: 2 },
+                { question: 'What is concrete made of?', options: ['Cement, sand, aggregate, water', 'Only cement', 'Only sand', 'Steel only'], correct: 0 },
+                { question: 'What is the purpose of reinforcement in concrete?', options: ['Increase tensile strength', 'Increase weight', 'Decoration', 'Reduce cost'], correct: 0 },
+                { question: 'What is surveying?', options: ['Measuring land and features', 'Building design', 'Material testing', 'Cost estimation'], correct: 0 },
+                { question: 'What is a foundation?', options: ['Base supporting structure', 'Roof structure', 'Wall partition', 'Decorative element'], correct: 0 },
+                { question: 'What is AutoCAD used for?', options: ['Computer-aided design', 'Programming', 'Data analysis', 'Web design'], correct: 0 },
+                { question: 'What is a beam?', options: ['Horizontal structural member', 'Vertical support', 'Foundation element', 'Roof cover'], correct: 0 },
+                { question: 'What is the unit of stress?', options: ['N/m²', 'kg', 'm', 'N'], correct: 0 },
+                { question: 'What is a column?', options: ['Vertical structural member', 'Horizontal support', 'Foundation', 'Roof'], correct: 0 },
+                { question: 'What is load?', options: ['Force acting on structure', 'Support element', 'Building material', 'Design drawing'], correct: 0 }
+            ]
+        };
+
+        let quizAttempts = [];
+        let currentQuiz = null;
+        let quizTimer = null;
+
+        let chatMessages = [
+            { sender: 'ai', text: "Hi! I'm your AI study assistant. I can help with homework, explain concepts from your PDFs, and provide study tips. How can I help you today?" }
+        ];
+
+        let leaderboardData = [];
+
+        // Initialize App
+        function init() {
+            renderTasks();
+            renderCalendar();
+            renderTimetable();
+            renderSubjectContent();
+            renderLeaderboard();
+            setupNavigation();
+            setupSubjectButtons();
+            loadTheme();
+            
+            // Update timetable every minute
+            setInterval(renderTimetable, 60000);
+        }
+
+        // Timetable Functions
+        function getCurrentDayAndTime() {
+            const now = new Date();
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const day = days[now.getDay()];
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const currentMin = hours * 60 + minutes;
+            
+            return { day, hours, minutes, currentMin };
+        }
+
+        function getCurrentPeriod() {
+            const { day, currentMin } = getCurrentDayAndTime();
+            
+            if (day === 'Sunday' || !timetableData.schedule[day]) {
+                return { period: null, periodIndex: -1, status: 'holiday' };
+            }
+            
+            for (let i = 0; i < timetableData.timeSlots.length; i++) {
+                const slot = timetableData.timeSlots[i];
+                if (currentMin >= slot.startMin && currentMin < slot.endMin) {
+                    return { period: timetableData.schedule[day][i], periodIndex: i, status: 'current' };
+                }
+            }
+            
+            // Find next period
+            for (let i = 0; i < timetableData.timeSlots.length; i++) {
+                const slot = timetableData.timeSlots[i];
+                if (currentMin < slot.startMin) {
+                    return { period: timetableData.schedule[day][i], periodIndex: i, status: 'next' };
+                }
+            }
+            
+            return { period: null, periodIndex: -1, status: 'after' };
+        }
+
+        function renderTimetable() {
+            const container = document.getElementById('timetableSection');
+            const { day, hours, minutes, currentMin } = getCurrentDayAndTime();
+            const currentPeriod = getCurrentPeriod();
+            
+            let html = `
+                <div class="timetable-section">
+                    <div class="timetable-header">
+                        <h2 class="calendar-title">📅 Class Timetable - Section ${timetableData.section}</h2>
+                        <p class="timetable-subtitle">Room No.: ${timetableData.room} | Class Advisors: ${timetableData.advisors}</p>
+                    </div>
+            `;
+            
+            // Today's Classes
+            if (day === 'Sunday') {
+                html += `
+                    <div class="today-classes">
+                        <h3>🌅 ${day} - Holiday / No Classes</h3>
+                        <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary);">Enjoy your day off! Use this time to rest, review your notes, or work on assignments.</p>
+                    </div>
+                `;
+            } else {
+                const todaySchedule = timetableData.schedule[day];
+                html += `
+                    <div class="today-classes">
+                        <h3>📚 Today's Classes - ${day}</h3>
+                        <p class="current-time">⏰ Current Time: ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}</p>
+                `;
+                
+                // Show current and next classes
+                if (currentPeriod.status === 'current' && currentPeriod.period) {
+                    const period = currentPeriod.period;
+                    const slot = timetableData.timeSlots[currentPeriod.periodIndex];
+                    
+                    if (period.type === 'lunch') {
+                        html += `
+                            <div class="class-card current">
+                                <span class="class-badge current">🟢 CURRENT</span>
+                                <div class="class-title">🍽️ Lunch Break</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else if (period.type !== 'free') {
+                        html += `
+                            <div class="class-card current">
+                                <span class="class-badge current">🟢 CURRENT CLASS</span>
+                                <div class="class-title">${period.subject} - ${period.name}</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                    <span>📍 Room: ${timetableData.room}</span>
+                                    ${period.faculty ? `<span>👨‍🏫 ${period.faculty}</span>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                if (currentPeriod.status === 'next' && currentPeriod.period) {
+                    const period = currentPeriod.period;
+                    const slot = timetableData.timeSlots[currentPeriod.periodIndex];
+                    
+                    if (period.type === 'lunch') {
+                        html += `
+                            <div class="class-card next">
+                                <span class="class-badge next">⏭️ NEXT</span>
+                                <div class="class-title">🍽️ Lunch Break</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else if (period.type !== 'free') {
+                        html += `
+                            <div class="class-card next">
+                                <span class="class-badge next">⏭️ NEXT CLASS</span>
+                                <div class="class-title">${period.subject} - ${period.name}</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                    <span>📍 Room: ${timetableData.room}</span>
+                                    ${period.faculty ? `<span>👨‍🏫 ${period.faculty}</span>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                // Show all today's periods
+                html += '<h4 style="margin-top: var(--space-24); margin-bottom: var(--space-16);">Full Schedule for Today:</h4>';
+                todaySchedule.forEach((period, index) => {
+                    const slot = timetableData.timeSlots[index];
+                    const isPast = currentMin > slot.endMin;
+                    const isCurrent = currentMin >= slot.startMin && currentMin < slot.endMin;
+                    
+                    let statusClass = '';
+                    let statusBadge = '';
+                    
+                    if (isCurrent) {
+                        statusClass = 'current';
+                        statusBadge = '<span class="class-badge current">🟢 NOW</span>';
+                    } else if (isPast) {
+                        statusClass = 'completed';
+                        statusBadge = '<span class="class-badge completed">✓ Completed</span>';
+                    }
+                    
+                    if (period.type === 'lunch') {
+                        html += `
+                            <div class="class-card ${statusClass}">
+                                ${statusBadge}
+                                <div class="class-title">🍽️ Lunch Break</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else if (period.type === 'free') {
+                        html += `
+                            <div class="class-card ${statusClass}">
+                                ${statusBadge}
+                                <div class="class-title">⏸️ Free Period</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div class="class-card ${statusClass}">
+                                ${statusBadge}
+                                <div class="class-title">${period.subject} - ${period.name}</div>
+                                <div class="class-info">
+                                    <span>🕐 ${slot.start} - ${slot.end}</span>
+                                    <span>📍 ${period.type === 'lab' ? 'Lab' : timetableData.room}</span>
+                                    ${period.faculty ? `<span>👨‍🏫 ${period.faculty}</span>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                
+                html += '</div>';
+            }
+            
+            // Weekly Timetable Grid
+            html += `
+                <div class="weekly-timetable">
+                    <h3 style="margin-bottom: var(--space-16);">📆 Weekly Timetable</h3>
+                    <div class="timetable-grid">
+                        <table class="timetable-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                    <th>Saturday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+            
+            timetableData.timeSlots.forEach((slot, index) => {
+                html += `<tr><td><strong>${slot.start}<br>-<br>${slot.end}</strong></td>`;
+                
+                ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].forEach(dayName => {
+                    const period = timetableData.schedule[dayName][index];
+                    let cellClass = 'period-cell';
+                    let cellContent = '';
+                    
+                    if (period.type === 'lunch') {
+                        cellClass += ' period-lunch';
+                        cellContent = '🍽️<br>Lunch';
+                    } else if (period.type === 'free') {
+                        cellClass += ' period-free';
+                        cellContent = '—';
+                    } else if (period.type === 'theory') {
+                        cellClass += ' period-theory';
+                        cellContent = `<strong>${period.subject}</strong>`;
+                    } else if (period.type === 'lab') {
+                        cellClass += ' period-lab';
+                        cellContent = `<strong>${period.subject}</strong>`;
+                    } else if (period.type === 'blended') {
+                        cellClass += ' period-blended';
+                        cellContent = `<strong>${period.subject}</strong>`;
+                    } else if (period.type === 'self') {
+                        cellClass += ' period-self';
+                        cellContent = '<strong>SL</strong>';
+                    } else if (period.type === 'special') {
+                        cellClass += ' period-special';
+                        cellContent = `<strong>${period.subject}</strong>`;
+                    }
+                    
+                    html += `<td><div class="${cellClass}" title="${period.name || ''} ${period.faculty ? '- ' + period.faculty : ''}">${cellContent}</div></td>`;
+                });
+                
+                html += '</tr>';
+            });
+            
+            html += `
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: var(--space-16); display: flex; gap: var(--space-16); flex-wrap: wrap; font-size: var(--font-size-sm);">
+                        <div><span class="period-cell period-theory">Theory</span></div>
+                        <div><span class="period-cell period-lab">Lab</span></div>
+                        <div><span class="period-cell period-blended">Blended</span></div>
+                        <div><span class="period-cell period-self">Self Learning</span></div>
+                        <div><span class="period-cell period-special">Special</span></div>
+                        <div><span class="period-cell period-lunch">Lunch</span></div>
+                    </div>
+                </div>
+            `;
+            
+            // Course Details
+            html += `
+                <div class="course-details">
+                    <h4 style="margin-bottom: var(--space-12);">📖 Course Details</h4>
+                    <div class="course-list">
+                        <div class="course-item"><strong>MAT-07 (BSC):</strong> MATLAB - Mathematics with MATLAB | Faculty: Mrs Ambika N</div>
+                        <div class="course-item"><strong>PHY-02 (BSC):</strong> Quantum Computing and Modern Physics | Faculty: Dr Sanjitha Suvarna</div>
+                        <div class="course-item"><strong>CBE103 (ESC):</strong> Problem Solving Through Programming | Faculty: Dr Vasudha</div>
+                        <div class="course-item"><strong>ECE 11 (ESC):</strong> Basic Electronics | Faculty: Dr Pranali Narayan</div>
+                        <div class="course-item"><strong>HBS131 (AEC):</strong> Communicative English | Faculty: Dr Vinayadhita</div>
+                        <div class="course-item"><strong>HSS-01 (HSMC):</strong> Constitution of India &amp; Global Citizenship | Faculty: Ms Ashwini D V</div>
+                        <div class="course-item"><strong>HBS132 (HSMC):</strong> Universal Human Values &amp; Professional Ethics | Faculty: Ms Preethashalini</div>
+                    </div>
+                </div>
+            `;
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeToggle').textContent = currentTheme === 'light' ? '🌙' : '☀️';
+        }
+
+        function loadTheme() {
+            document.body.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeToggle').textContent = currentTheme === 'light' ? '🌙' : '☀️';
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+        // Navigation
+        function setupNavigation() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Update nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update page sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Tasks
+        function renderTasks() {
+            const grid = document.getElementById('tasksGrid');
+            grid.innerHTML = '';
+            
+            if (tasks.length === 0) {
+                grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-icon">📋</div><h3>No Tasks Yet</h3><p>You haven\'t added any tasks. Click the \'+\' button below to add your first homework, exam, or notice!</p></div>';
+                return;
+            }
+            
+            tasks.forEach(task => {
+                const card = document.createElement('div');
+                card.className = `task-card ${task.status}`;
+                card.innerHTML = `
+                    <div class="task-header">
+                        <div>
+                            <div class="task-title">${task.title}</div>
+                            <div class="task-subject">${task.subject}</div>
+                        </div>
+                        <div class="task-status ${task.status}">${task.status.charAt(0).toUpperCase() + task.status.slice(1)}</div>
+                    </div>
+                    <div class="task-due">📅 Due: ${formatDate(task.dueDate)}</div>
+                    <div class="task-actions">
+                        <input type="checkbox" class="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+                        <span style="flex: 1;">${task.completed ? 'Completed' : 'Mark as complete'}</span>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTask(${task.id})">Delete</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                task.status = task.completed ? 'completed' : getTaskStatus(task.dueDate);
+                renderTasks();
+                renderCalendar();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+            renderCalendar();
+        }
+
+        function getTaskStatus(dueDate) {
+            const today = new Date('2025-10-26');
+            const due = new Date(dueDate);
+            const diffTime = due - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays < 0) return 'completed';
+            if (diffDays <= 1) return 'urgent';
+            if (diffDays <= 7) return 'upcoming';
+            return 'upcoming';
+        }
+
+        function addTask(e) {
+            e.preventDefault();
+            
+            const newTask = {
+                id: tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1,
+                title: document.getElementById('taskTitle').value,
+                subject: document.getElementById('taskSubject').value,
+                type: document.getElementById('taskType').value,
+                dueDate: document.getElementById('taskDueDate').value,
+                status: getTaskStatus(document.getElementById('taskDueDate').value),
+                completed: false
+            };
+            
+            tasks.push(newTask);
+            renderTasks();
+            renderCalendar();
+            closeModal('addTaskModal');
+            e.target.reset();
+        }
+
+        // Calendar
+        function renderCalendar() {
+            const container = document.getElementById('calendarDays');
+            container.innerHTML = '';
+            
+            // October 2025 starts on Wednesday (day 3)
+            const firstDay = 3;
+            const daysInMonth = 31;
+            
+            // Add empty cells for days before the 1st
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                container.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day';
+                dayDiv.textContent = day;
+                
+                // Highlight today (26th)
+                if (day === 26) {
+                    dayDiv.classList.add('today');
+                }
+                
+                // Check if this day has tasks
+                const dateStr = `2025-10-${day.toString().padStart(2, '0')}`;
+                const hasTasks = tasks.some(t => t.dueDate === dateStr);
+                if (hasTasks) {
+                    dayDiv.classList.add('has-task');
+                }
+                
+                container.appendChild(dayDiv);
+            }
+        }
+
+        // Subjects
+        function setupSubjectButtons() {
+            document.querySelectorAll('.subject-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const subject = btn.getAttribute('data-subject');
+                    selectSubject(subject);
+                });
+            });
+        }
+
+        function selectSubject(subject) {
+            currentSubject = subject;
+            
+            // Update button states
+            document.querySelectorAll('.subject-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-subject') === subject) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            renderSubjectContent();
+        }
+
+        function renderSubjectContent() {
+            const container = document.getElementById('subjectContentContainer');
+            const subject = currentSubject;
+            
+            container.innerHTML = `
+                <div class="subject-content active">
+                    <h2 style="margin-bottom: var(--space-24);">${subject}</h2>
+                    
+                    <div class="upload-section">
+                        <h3 style="margin-bottom: var(--space-16);">📤 Upload Study Material</h3>
+                        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                            <div class="upload-icon">📄</div>
+                            <p>Drag &amp; drop PDF here or click to upload</p>
+                            <input type="file" id="fileInput" accept=".pdf" style="display: none;" onchange="handleFileUpload(event)">
+                        </div>
+                        <div class="upload-form">
+                            <div class="form-group">
+                                <label class="form-label">Topic</label>
+                                <input type="text" id="pdfTopic" class="form-input" placeholder="e.g., Calculus">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Week</label>
+                                <select id="pdfWeek" class="form-input">
+                                    ${Array.from({length: 16}, (_, i) => `<option value="${i+1}">Week ${i+1}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin: var(--space-32) 0 var(--space-16);">📚 Uploaded Materials</h3>
+                    <div class="pdf-grid" id="pdfGrid"></div>
+                    
+                    <div class="video-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-16);">
+                            <h3>🎥 Video Lectures</h3>
+                            <button class="btn btn-primary" onclick="openAddVideo('${subject}')">+ Add Video</button>
+                        </div>
+                        <div class="video-grid" id="videoGrid"></div>
+                    </div>
+                </div>
+            `;
+            
+            renderPDFs();
+            renderVideos();
+        }
+
+        function renderPDFs() {
+            const grid = document.getElementById('pdfGrid');
+            const subjectPDFs = pdfs[currentSubject] || [];
+            
+            if (subjectPDFs.length === 0) {
+                grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-icon">📚</div><h3>No PDFs Uploaded</h3><p>Upload your first PDF to start building your study library!</p></div>';
+                return;
+            }
+            
+            grid.innerHTML = subjectPDFs.map(pdf => `
+                <div class="pdf-card">
+                    <div class="pdf-icon">📄</div>
+                    <div class="pdf-name">${pdf.filename}</div>
+                    <div class="pdf-meta">
+                        📌 ${pdf.topic}<br>
+                        📅 Week ${pdf.week}<br>
+                        💾 ${pdf.size}
+                    </div>
+                    <div class="pdf-actions">
+                        <button class="btn btn-primary btn-sm" onclick="viewPDF('${pdf.filename}')">View</button>
+                        <button class="btn btn-secondary btn-sm" onclick="downloadPDF('${pdf.filename}')">Download</button>
+                        <button class="btn btn-danger btn-sm" onclick="deletePDF('${pdf.filename}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const topic = document.getElementById('pdfTopic').value || 'General';
+            const week = parseInt(document.getElementById('pdfWeek').value);
+            
+            const newPDF = {
+                filename: file.name,
+                topic: topic,
+                week: week,
+                size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            if (!pdfs[currentSubject]) {
+                pdfs[currentSubject] = [];
+            }
+            pdfs[currentSubject].push(newPDF);
+            
+            renderPDFs();
+            document.getElementById('pdfTopic').value = '';
+            event.target.value = '';
+        }
+
+        function viewPDF(filename) {
+            currentPDF = filename;
+            document.getElementById('pdfModalTitle').textContent = filename;
+            showModal('pdfModal');
+        }
+
+        function downloadPDF(filename) {
+            alert(`Downloading: ${filename}\n\nIn a production environment, this would download the actual PDF file.`);
+        }
+
+        function downloadCurrentPDF() {
+            if (currentPDF) {
+                downloadPDF(currentPDF);
+            }
+        }
+
+        function deletePDF(filename) {
+            if (confirm(`Delete ${filename}?`)) {
+                pdfs[currentSubject] = pdfs[currentSubject].filter(pdf => pdf.filename !== filename);
+                renderPDFs();
+            }
+        }
+
+        // Videos
+        function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            const subjectVideos = videos[currentSubject] || [];
+            
+            if (subjectVideos.length === 0) {
+                grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-icon">🎥</div><h3>No Video Lectures</h3><p>Add YouTube lecture links to organize your learning resources!</p></div>';
+                return;
+            }
+            
+            grid.innerHTML = subjectVideos.map(video => `
+                <div class="video-card">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/${video.videoId}" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-concept">📌 ${video.concept}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAddVideo(subject) {
+            document.getElementById('videoSubject').value = subject;
+            showModal('addVideoModal');
+        }
+
+        function addVideo(e) {
+            e.preventDefault();
+            
+            const subject = document.getElementById('videoSubject').value;
+            const newVideo = {
+                title: document.getElementById('videoTitle').value,
+                videoId: document.getElementById('videoId').value,
+                concept: document.getElementById('videoConcept').value
+            };
+            
+            if (!videos[subject]) {
+                videos[subject] = [];
+            }
+            videos[subject].push(newVideo);
+            
+            if (subject === currentSubject) {
+                renderVideos();
+            }
+            
+            closeModal('addVideoModal');
+            e.target.reset();
+        }
+
+        // Quiz System
+        function generateQuiz() {
+            const subject = document.getElementById('quizSubject').value;
+            const questionCount = parseInt(document.getElementById('quizQuestionCount').value);
+            const timerMinutes = parseInt(document.getElementById('quizTimer').value);
+            
+            const allQuestions = quizBank[subject] || [];
+            if (allQuestions.length < questionCount) {
+                alert(`Not enough questions available for ${subject}. Available: ${allQuestions.length}`);
+                return;
+            }
+            
+            // Shuffle and select questions
+            const shuffled = shuffleArray([...allQuestions]);
+            const selectedQuestions = shuffled.slice(0, questionCount).map(q => ({
+                ...q,
+                options: shuffleArray([...q.options])
+            }));
+            
+            currentQuiz = {
+                subject: subject,
+                questions: selectedQuestions,
+                currentQuestion: 0,
+                answers: new Array(questionCount).fill(null),
+                timerSeconds: timerMinutes * 60,
+                startTime: Date.now()
+            };
+            
+            document.getElementById('quizSetup').style.display = 'none';
+            renderQuiz();
+            startTimer();
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.style.display = 'block';
+            
+            const q = currentQuiz.questions[currentQuiz.currentQuestion];
+            const qNum = currentQuiz.currentQuestion;
+            
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div>
+                            <h2>${currentQuiz.subject} Quiz</h2>
+                            <p>Question ${qNum + 1} of ${currentQuiz.questions.length}</p>
+                        </div>
+                        <div class="timer" id="quizTimer">30:00</div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${((qNum + 1) / currentQuiz.questions.length) * 100}%"></div>
+                    </div>
+                    
+                    <div class="question-nav" id="questionNav"></div>
+                    
+                    <div class="question-card">
+                        <div class="question-number">Question ${qNum + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="options">
+                            ${q.options.map((opt, i) => `
+                                <div class="option ${currentQuiz.answers[qNum] === i ? 'selected' : ''}" onclick="selectAnswer(${i})">
+                                    <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" onclick="previousQuestion()" ${qNum === 0 ? 'disabled' : ''}>← Previous</button>
+                        <button class="btn btn-primary" onclick="nextQuestion()" ${qNum === currentQuiz.questions.length - 1 ? 'disabled' : ''}>Next →</button>
+                        <button class="btn btn-primary" onclick="submitQuiz()" style="background: var(--color-completed);">✓ Submit Quiz</button>
+                    </div>
+                </div>
+            `;
+            
+            renderQuestionNav();
+        }
+
+        function renderQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = currentQuiz.questions.map((_, i) => `
+                <button class="question-num-btn ${currentQuiz.answers[i] !== null ? 'answered' : ''} ${i === currentQuiz.currentQuestion ? 'current' : ''}" onclick="jumpToQuestion(${i})">
+                    ${i + 1}
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(optionIndex) {
+            currentQuiz.answers[currentQuiz.currentQuestion] = optionIndex;
+            renderQuiz();
+        }
+
+        function previousQuestion() {
+            if (currentQuiz.currentQuestion > 0) {
+                currentQuiz.currentQuestion--;
+                renderQuiz();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuiz.currentQuestion < currentQuiz.questions.length - 1) {
+                currentQuiz.currentQuestion++;
+                renderQuiz();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQuiz.currentQuestion = index;
+            renderQuiz();
+        }
+
+        function startTimer() {
+            if (quizTimer) clearInterval(quizTimer);
+            
+            quizTimer = setInterval(() => {
+                currentQuiz.timerSeconds--;
+                
+                const minutes = Math.floor(currentQuiz.timerSeconds / 60);
+                const seconds = currentQuiz.timerSeconds % 60;
+                const timerEl = document.getElementById('quizTimer');
+                
+                if (timerEl) {
+                    timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    if (currentQuiz.timerSeconds < 300) {
+                        timerEl.classList.add('warning');
+                    }
+                    
+                    if (currentQuiz.timerSeconds <= 0) {
+                        clearInterval(quizTimer);
+                        submitQuiz(true);
+                    }
+                }
+            }, 1000);
+        }
+
+        function submitQuiz(autoSubmit = false) {
+            if (!autoSubmit) {
+                const unanswered = currentQuiz.answers.filter(a => a === null).length;
+                if (unanswered > 0) {
+                    if (!confirm(`You have ${unanswered} unanswered questions. Submit anyway?`)) {
+                        return;
+                    }
+                }
+            }
+            
+            clearInterval(quizTimer);
+            
+            // Calculate score
+            let correct = 0;
+            currentQuiz.questions.forEach((q, i) => {
+                const originalQuestion = quizBank[currentQuiz.subject].find(oq => oq.question === q.question);
+                const correctOption = originalQuestion.options[originalQuestion.correct];
+                const userAnswer = currentQuiz.answers[i];
+                
+                if (userAnswer !== null && q.options[userAnswer] === correctOption) {
+                    correct++;
+                }
+            });
+            
+            const score = Math.round((correct / currentQuiz.questions.length) * 100);
+            
+            // Save attempt
+            const attempt = {
+                subject: currentQuiz.subject,
+                score: score,
+                correct: correct,
+                total: currentQuiz.questions.length,
+                date: new Date().toLocaleDateString(),
+                time: new Date().toLocaleTimeString()
+            };
+            quizAttempts.unshift(attempt);
+            
+            // Update leaderboard
+            const existingUser = leaderboardData.find(u => u.isUser);
+            if (existingUser) {
+                existingUser.quizzes++;
+                existingUser.highest = Math.max(existingUser.highest, score);
+                existingUser.average = Math.round((existingUser.average * (existingUser.quizzes - 1) + score) / existingUser.quizzes);
+            } else {
+                leaderboardData.push({
+                    name: 'You',
+                    quizzes: 1,
+                    average: score,
+                    highest: score,
+                    isUser: true
+                });
+            }
+            // Sort leaderboard by average score
+            leaderboardData.sort((a, b) => b.average - a.average);
+            renderLeaderboard();
+            
+            // Show results
+            showQuizResults(score, correct);
+        }
+
+        function showQuizResults(score, correct) {
+            document.getElementById('quizContainer').style.display = 'none';
+            const resultsDiv = document.getElementById('quizResults');
+            resultsDiv.style.display = 'block';
+            
+            let message = 'Keep Practicing!';
+            if (score >= 80) message = '🎉 Excellent Work!';
+            else if (score >= 60) message = '👍 Good Job!';
+            
+            resultsDiv.innerHTML = `
+                <div class="quiz-results">
+                    <h2>${message}</h2>
+                    <div class="score-display">${score}%</div>
+                    <p style="font-size: var(--font-size-xl); margin-bottom: var(--space-32);">
+                        You got <strong>${correct}</strong> out of <strong>${currentQuiz.questions.length}</strong> correct
+                    </p>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="reviewAnswers()">📝 Review Answers</button>
+                        <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Take New Quiz</button>
+                        <button class="btn btn-secondary" onclick="switchTab('dashboard')">🏠 Back to Dashboard</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function reviewAnswers() {
+            const resultsDiv = document.getElementById('quizResults');
+            let html = '<div style="max-width: 800px; margin: 0 auto;"><h2 style="margin-bottom: var(--space-24);">📝 Answer Review</h2>';
+            
+            currentQuiz.questions.forEach((q, i) => {
+                const originalQuestion = quizBank[currentQuiz.subject].find(oq => oq.question === q.question);
+                const correctOption = originalQuestion.options[originalQuestion.correct];
+                const userAnswer = currentQuiz.answers[i];
+                const isCorrect = userAnswer !== null && q.options[userAnswer] === correctOption;
+                
+                html += `
+                    <div class="question-card" style="margin-bottom: var(--space-20);">
+                        <div class="question-number">Question ${i + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="options">
+                            ${q.options.map((opt, j) => {
+                                let className = 'option';
+                                if (opt === correctOption) className += ' correct';
+                                else if (userAnswer === j) className += ' incorrect';
+                                return `<div class="${className}"><strong>${String.fromCharCode(65 + j)}.</strong> ${opt}</div>`;
+                            }).join('')}
+                        </div>
+                        <p style="margin-top: var(--space-12); color: var(--color-text-secondary);">
+                            ${isCorrect ? '✓ Correct!' : userAnswer === null ? '✗ Not answered' : '✗ Incorrect'}
+                            ${!isCorrect ? `<br>Correct answer: ${correctOption}` : ''}
+                        </p>
+                    </div>
+                `;
+            });
+            
+            html += '<button class="btn btn-secondary" onclick="resetQuiz()">← Back to Quiz Setup</button></div>';
+            resultsDiv.innerHTML = html;
+        }
+
+        function resetQuiz() {
+            currentQuiz = null;
+            document.getElementById('quizSetup').style.display = 'block';
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'none';
+            renderPreviousAttempts();
+        }
+
+        function renderPreviousAttempts() {
+            const container = document.getElementById('previousAttempts');
+            
+            if (quizAttempts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">📝</div><p>No quiz attempts yet. Generate your first quiz to start practicing!</p></div>';
+                return;
+            }
+            
+            container.innerHTML = quizAttempts.slice(0, 5).map(attempt => `
+                <div style="background: var(--color-surface); padding: var(--space-16); border-radius: var(--radius-base); margin-bottom: var(--space-12); border: 1px solid var(--color-border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${attempt.subject}</strong><br>
+                            <small style="color: var(--color-text-secondary);">${attempt.date} at ${attempt.time}</small>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-primary);">${attempt.score}%</div>
+                            <small style="color: var(--color-text-secondary);">${attempt.correct}/${attempt.total}</small>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Leaderboard
+        function renderLeaderboard() {
+            const table = document.getElementById('leaderboardTable');
+            
+            if (leaderboardData.length === 0) {
+                table.innerHTML = '<div class="empty-state"><div class="empty-icon">🏆</div><h3>No Rankings Yet</h3><p>Take quizzes to see your name on the leaderboard!</p></div>';
+                return;
+            }
+            
+            let html = `
+                <div class="leaderboard-row header">
+                    <div>Rank</div>
+                    <div>Student Name</div>
+                    <div>Quizzes</div>
+                    <div>Average</div>
+                    <div>Highest</div>
+                </div>
+            `;
+            
+            leaderboardData.forEach((student, index) => {
+                const rank = index + 1;
+                const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+                
+                html += `
+                    <div class="leaderboard-row ${student.isUser ? 'you' : ''}">
+                        <div class="rank ${rank <= 3 ? 'medal' : ''}">${medal}</div>
+                        <div><strong>${student.name}</strong></div>
+                        <div>${student.quizzes}</div>
+                        <div>
+                            <div>${student.average}%</div>
+                            <div class="progress-bar-small">
+                                <div class="progress-fill" style="width: ${student.average}%;"></div>
+                            </div>
+                        </div>
+                        <div>${student.highest}%</div>
+                    </div>
+                `;
+            });
+            
+            table.innerHTML = html;
+        }
+
+        // Chat
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('active');
+            
+            if (chatWindow.classList.contains('active')) {
+                document.querySelector('.chat-badge').style.display = 'none';
+                const messagesDiv = document.getElementById('chatMessages');
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage('user', message);
+            input.value = '';
+            
+            // Show typing indicator
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            messagesDiv.appendChild(typingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // Simulate AI response
+            setTimeout(() => {
+                messagesDiv.removeChild(typingDiv);
+                const response = generateAIResponse(message);
+                addChatMessage('ai', response);
+            }, 1500);
+        }
+
+        function sendQuickReply(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+
+        function addChatMessage(sender, text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const lower = message.toLowerCase();
+            
+            if (lower.includes('pdf') || lower.includes('notes')) {
+                return `Based on your uploaded PDFs in ${currentSubject}, I can help explain the concepts. What specific topic would you like me to clarify?`;
+            }
+            
+            if (lower.includes('homework') || lower.includes('assignment')) {
+                return "I'd be happy to help with your homework! Let's break it down step by step. What specific problem or concept are you working on?";
+            }
+            
+            if (lower.includes('study') || lower.includes('tips')) {
+                return "Here are some effective study tips:\n\n1. Use spaced repetition - review material 24 hours, 1 week, and 1 month after learning\n2. Practice active recall with quizzes\n3. Study in 25-minute focused sessions (Pomodoro technique)\n4. Teach concepts to others or explain them aloud\n5. Create mind maps to connect related ideas";
+            }
+            
+            if (lower.includes('quiz') || lower.includes('exam')) {
+                return "For quiz preparation, I recommend:\n\n1. Review all your uploaded PDFs for the subject\n2. Take practice quizzes regularly\n3. Focus on concepts you find challenging\n4. Time yourself to practice working under pressure\n5. Review incorrect answers to understand your mistakes\n\nWould you like me to explain any specific topic?";
+            }
+            
+            if (lower.includes('calculus') || lower.includes('derivative')) {
+                return "Calculus concepts can be tricky! The derivative measures the rate of change - think of it as the slope of a curve at any point. For example, the derivative of x² is 2x because the rate of change increases as x increases. Would you like me to explain a specific derivative rule?";
+            }
+            
+            if (lower.includes('physics') || lower.includes('newton')) {
+                return "Newton's laws are fundamental to physics! The second law (F=ma) tells us that force equals mass times acceleration. This means heavier objects need more force to accelerate at the same rate. What specific physics concept would you like help with?";
+            }
+            
+            if (lower.includes('programming') || lower.includes('code')) {
+                return "Programming in C can be challenging at first! Remember that arrays start at index 0, pointers store memory addresses (use & to get address, * to access value), and always initialize your variables. What programming concept are you working on?";
+            }
+            
+            if (lower.includes('hello') || lower.includes('hi')) {
+                return "Hello! I'm here to help you with your studies. I can explain concepts from your PDFs, help with homework, provide study tips, or clarify quiz questions. What would you like to know?";
+            }
+            
+            if (lower.includes('thank')) {
+                return "You're welcome! I'm always here to help. Feel free to ask me anything about your coursework. Good luck with your studies! 📚";
+            }
+            
+            return "That's a great question! Based on your study materials, here's what I can tell you: " + 
+                   "This topic is covered in your uploaded PDFs. I recommend reviewing the relevant sections and trying practice problems. " +
+                   "Would you like me to break down a specific concept or help with a particular problem?";
+        }
+
+        // Modals
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
